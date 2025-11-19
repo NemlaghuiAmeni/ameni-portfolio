@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Light mode - Feminine Modern Colors */
+    --background: 300 20% 98%;
+    --foreground: 320 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 320 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 320 30% 15%;
+
+    --primary: 320 85% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 280 60% 95%;
+    --secondary-foreground: 320 30% 15%;
+
+    --muted: 280 40% 96%;
+    --muted-foreground: 320 20% 50%;
+
+    --accent: 340 90% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 280 30% 90%;
+    --input: 280 30% 90%;
+    --ring: 320 85% 60%;
+
+    --radius: 1rem;
+
+    /* Custom portfolio tokens - Light Feminine */
+    --gradient-primary: linear-gradient(135deg, hsl(320, 85%, 60%) 0%, hsl(280, 90%, 65%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(340, 90%, 70%) 0%, hsl(320, 85%, 60%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0, 0%, 100%) 0%, hsl(300, 40%, 98%) 100%);
+    --glow-primary: 0 0 40px hsl(320 85% 60% / 0.3);
+    --glow-accent: 0 0 50px hsl(340 90% 70% / 0.25);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Dark mode - Feminine Modern Colors */
+    --background: 280 30% 8%;
+    --foreground: 300 30% 98%;
+
+    --card: 280 25% 12%;
+    --card-foreground: 300 30% 98%;
+
+    --popover: 280 25% 12%;
+    --popover-foreground: 300 30% 98%;
+
+    --primary: 320 80% 65%;
+    --primary-foreground: 280 30% 8%;
+
+    --secondary: 280 40% 15%;
+    --secondary-foreground: 300 30% 98%;
+
+    --muted: 280 30% 18%;
+    --muted-foreground: 300 20% 70%;
+
+    --accent: 340 85% 75%;
+    --accent-foreground: 280 30% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 300 30% 98%;
+
+    --border: 280 30% 18%;
+    --input: 280 30% 18%;
+    --ring: 320 80% 65%;
+
+    /* Custom portfolio tokens - Dark Feminine */
+    --gradient-primary: linear-gradient(135deg, hsl(320, 80%, 65%) 0%, hsl(280, 85%, 70%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(340, 85%, 75%) 0%, hsl(320, 80%, 65%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(280, 25%, 12%) 0%, hsl(280, 30%, 15%) 100%);
+    --glow-primary: 0 0 40px hsl(320 80% 65% / 0.4);
+    --glow-accent: 0 0 50px hsl(340 85% 75% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    min-height: 100vh;
+  }
+
+  body:not(.dark) {
+    background: linear-gradient(to bottom, hsl(300, 20%, 98%), hsl(280, 30%, 96%));
+  }
+
+  .dark body {
+    background: linear-gradient(to bottom, hsl(280, 30%, 8%), hsl(280, 25%, 10%));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-effect {
+    box-shadow: var(--glow-primary);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.8s ease-out forwards;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
